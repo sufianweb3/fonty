@@ -1,0 +1,454 @@
+/* ==========================================================================
+   KERNEL — Live specimen sheet
+   A brand page typeset on each generated system's own palette.
+   ========================================================================== */
+
+.specimen-sheet {
+  --sp-ink: #151412;
+  --sp-paper: #fbf8f2;
+  --sp-surface: #fffdf8;
+  --sp-accent: #f0522d;
+  --sp-accent-soft: #f7d9cf;
+  --sp-muted: #6f6a60;
+  --sp-border: #d7d0c2;
+
+  position: relative;
+  container-type: inline-size;
+  border: 1px solid var(--sp-border);
+  border-radius: 1px;
+  background: var(--sp-paper);
+  color: var(--sp-ink);
+  overflow: hidden;
+  box-shadow:
+    0 32px 64px -48px rgba(21, 20, 18, 0.48),
+    0 2px 5px rgba(21, 20, 18, 0.04);
+}
+
+/* A hairline accent registration tick on the sheet edge. */
+.specimen-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 46px;
+  height: 3px;
+  background: var(--sp-accent);
+}
+
+.sheet-inner {
+  padding: clamp(19px, 2.3vw, 28px) var(--sheet-pad, clamp(20px, 2.7vw, 36px)) 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Sheet meta rule                                                           */
+/* -------------------------------------------------------------------------- */
+
+.sheet-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--sp-border);
+  font-family: var(--font-ui);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sp-muted);
+}
+
+.sheet-meta-strong {
+  color: var(--sp-ink);
+  font-weight: 650;
+}
+
+.sheet-meta-sep {
+  flex: none;
+  width: 16px;
+  height: 1px;
+  background: var(--sp-border);
+}
+
+.sheet-meta-strategy {
+  color: var(--sp-accent);
+  font-weight: 650;
+}
+
+.sheet-meta-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--sp-muted);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Editable copy                                                             */
+/* -------------------------------------------------------------------------- */
+
+.editable {
+  border-radius: 1px;
+  outline: 1px dashed transparent;
+  outline-offset: 3px;
+  cursor: text;
+  transition: background-color var(--fast) var(--ease), outline-color var(--fast) var(--ease);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.editable:hover {
+  outline-color: color-mix(in srgb, var(--sp-accent, #f0522d) 55%, transparent);
+  background-color: color-mix(in srgb, var(--sp-accent, #f0522d) 8%, transparent);
+}
+
+.editable:focus {
+  outline: 1px solid var(--sp-accent, #f0522d);
+  outline-offset: 4px;
+  background-color: color-mix(in srgb, var(--sp-accent, #f0522d) 10%, transparent);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Mock navigation                                                           */
+/* -------------------------------------------------------------------------- */
+
+.mock-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 17px 0 15px;
+  border-bottom: 1px solid color-mix(in srgb, var(--sp-border) 82%, transparent);
+}
+
+.mock-brand {
+  flex: none;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mock-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 19px;
+  margin-left: auto;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+}
+
+.mock-link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  color: var(--sp-ink);
+  white-space: nowrap;
+}
+
+.mock-link:hover {
+  border-bottom-color: var(--sp-accent);
+}
+
+.mock-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 5px;
+  height: 31px;
+  padding: 0 12px;
+  border-radius: 1px;
+  background: var(--sp-ink);
+  color: var(--sp-paper);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Hero                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.mock-hero {
+  padding: clamp(32px, 4.6vw, 60px) 0 clamp(28px, 3.6vw, 42px);
+}
+
+.mock-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 clamp(16px, 2vw, 23px);
+}
+
+.eyebrow-mark {
+  flex: none;
+  display: inline-block;
+  width: 19px;
+  height: 1px;
+  background: currentColor;
+}
+
+.mock-eyebrow-text {
+  line-height: inherit;
+}
+
+.mock-headline {
+  max-width: 13.5ch;
+  margin: 0;
+  color: var(--sp-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.mock-headline-accent {
+  color: var(--sp-accent);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.mock-headline-part {
+  white-space: pre-wrap;
+}
+
+.mock-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: clamp(22px, 3.2vw, 44px);
+  margin-top: clamp(24px, 2.8vw, 36px);
+}
+
+.mock-hero-lead {
+  min-width: 0;
+}
+
+.mock-sub {
+  margin: 0 0 clamp(20px, 2.2vw, 27px);
+  color: var(--sp-ink);
+  overflow-wrap: break-word;
+}
+
+.mock-ctas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px 21px;
+}
+
+.mock-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.92em 1.15em;
+  border-radius: 1px;
+  background: var(--sp-ink);
+  color: var(--sp-paper);
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.mock-cta-primary:hover {
+  background: color-mix(in srgb, var(--sp-ink) 86%, var(--sp-accent));
+}
+
+.mock-cta-primary svg {
+  flex: none;
+}
+
+.mock-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--sp-ink);
+  color: var(--sp-ink);
+  font-size: 12.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mock-hero-aside {
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.mock-body {
+  max-width: 40ch;
+  margin: 0;
+  padding-left: clamp(15px, 1.8vw, 22px);
+  border-left: 1px solid var(--sp-border);
+  color: var(--sp-ink);
+  overflow-wrap: break-word;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Sheet footer / stat band                                                  */
+/* -------------------------------------------------------------------------- */
+
+.mock-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 34px;
+  padding: clamp(23px, 2.8vw, 32px) var(--sheet-pad, clamp(20px, 2.7vw, 36px)) clamp(22px, 2.6vw, 30px);
+  background: var(--sp-ink);
+  color: var(--sp-paper);
+}
+
+.mock-stat {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  min-width: 0;
+}
+
+.mock-stat-value {
+  color: var(--sp-paper);
+  line-height: 0.9;
+}
+
+.mock-stat-value.editable:hover,
+.mock-stat-value.editable:focus {
+  outline-color: var(--sp-accent);
+  background-color: color-mix(in srgb, var(--sp-accent) 22%, transparent);
+}
+
+.mock-stat-label {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--sp-paper);
+  opacity: 0.82;
+}
+
+.mock-foot-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  max-width: 38ch;
+  text-align: right;
+}
+
+.mock-caption {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.mock-credit {
+  font-family: var(--font-ui);
+  font-size: 8.5px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--sp-paper);
+  opacity: 0.55;
+}
+
+.mock-credit span {
+  opacity: 0.6;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Responsive to the sheet's own width (container queries)                   */
+/* -------------------------------------------------------------------------- */
+
+@container (max-width: 760px) {
+  .sheet-meta-edit {
+    display: none;
+  }
+}
+
+@container (max-width: 680px) {
+  .sheet-meta-wide {
+    display: none;
+  }
+
+  .mock-links {
+    gap: 5px 15px;
+    font-size: 10.5px;
+  }
+
+  .mock-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .mock-body {
+    max-width: 52ch;
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--sp-border);
+  }
+
+  .mock-hero-aside {
+    padding-top: 0;
+  }
+
+  .mock-headline {
+    max-width: 14ch;
+  }
+}
+
+@container (max-width: 560px) {
+  .mock-links {
+    display: none;
+  }
+
+  .mock-nav-cta {
+    margin-left: auto;
+  }
+
+  .mock-hero {
+    padding-top: 30px;
+  }
+
+  .mock-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mock-foot-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .mock-caption {
+    text-align: left;
+  }
+}
+
+@container (max-width: 400px) {
+  .sheet-meta-sep,
+  .sheet-meta-strategy {
+    display: none;
+  }
+
+  .mock-nav {
+    gap: 10px 12px;
+  }
+
+  .mock-ctas {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .mock-headline-accent {
+    white-space: normal;
+  }
+}
